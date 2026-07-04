@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  :root {
+    --background: #f8f7fa;
+    --foreground: #100f14;
+    --card: #ffffff;
+    --card-foreground: #100f14;
+    --popover: #ffffff;
+    --popover-foreground: #100f14;
+    --primary: #8b5cf6;
+    --primary-foreground: #ffffff;
+    --secondary: #f3f0ff;
+    --secondary-foreground: #4c1d95;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #8b5cf6;
+  }
+  .dark {
+    --background: #090614; /* Deep, elegant dark violet */
+    --foreground: #f0f0f5;
+    --card: #131022; /* Slightly lighter deep violet for cards */
+    --card-foreground: #f0f0f5;
+    --popover: #131022;
+    --popover-foreground: #f0f0f5;
+    --primary: #9d4edd; /* Vibrant neon violet */
+    --primary-foreground: #ffffff;
+    --secondary: #1f183d;
+    --secondary-foreground: #d8b4fe;
+    --muted: #1a162f;
+    --muted-foreground: #a19bb5;
+    --border: #2d264f;
+    --input: #2d264f;
+    --ring: #9d4edd;
+  }
+}
+
+@keyframes gradient-move {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(157, 78, 221, 0.15), transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 50%);
+    background-size: 200% 200%;
+    animation: gradient-move 20s ease infinite;
+    background-attachment: fixed;
+  }
+}
