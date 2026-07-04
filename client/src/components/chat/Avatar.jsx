@@ -12,7 +12,7 @@ export default function Avatar({ userId, username, online }) {
   const color = colors[colorIndex];
 
   const displayLetter = username && username.length > 0 ? username[0].toUpperCase() : "?";
-
+ 
   return (
     <div className={"w-8 h-8 relative rounded-full flex items-center " + color}>
       <div className="text-center w-full opacity-70">{displayLetter}</div>

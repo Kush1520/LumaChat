@@ -21,7 +21,7 @@ export function initSocketIO(server) {
       },
       credentials: true,
     },
-  });
+  }); 
 
   function notifyAboutOnlinePeople() {
     const online = Array.from(io.sockets.sockets.values())
